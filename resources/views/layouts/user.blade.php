@@ -35,7 +35,7 @@
 
               <form action="{{ route('logout') }}" method="POST" class="d-inline m-0">
                 @csrf
-                <button type="submit" class="btn btn-sm btn-warning text-dark fw-semibold px-3">
+                <button type="submit" class="btn btn-sm btn-danger text-dark fw-semibold px-3">
                   Logout
                 </button>
               </form>
