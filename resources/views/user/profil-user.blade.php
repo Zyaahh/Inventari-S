@@ -40,7 +40,6 @@
 
 						<form method="POST" action="{{ route('profile.update') }}">
 							@csrf
-							@method('PATCH')
 
 							<div class="mb-3">
 								<label for="name" class="form-label fw-semibold">Nama Lengkap</label>
@@ -92,7 +91,6 @@
 
 						<form method="POST" action="{{ route('profile.password.update') }}">
 							@csrf
-							@method('PUT')
 
 							<div class="mb-3">
 								<label for="current_password" class="form-label fw-semibold">Password Saat Ini</label>

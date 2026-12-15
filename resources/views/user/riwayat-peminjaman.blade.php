@@ -39,6 +39,7 @@
               <th>Jumlah</th>
               <th>Status</th>
               <th>Tanggal</th>
+              <th>Aksi</th>
             </tr>
           </thead>
           <tbody>
@@ -48,9 +49,27 @@
                 <td>{{ $item->barang->kode_barang ?? '-' }}</td>
                 <td>{{ $item->barang->nama_barang ?? '-' }}</td>
                 <td>{{ $item->jumlah }}</td>
-                <td>{{ ucfirst($item->status ?? 'Terkirim') }}</td>
+                <td>{{ $item->status ?? 'Menunggu' }}</td>
                 <td>{{ optional($item->created_at)->format('d-m-Y H:i') }}</td>
-              </tr>
+                <td>
+                  @if ($item->status === 'Disetujui')
+                      <a href="{{ route('user.peminjaman.detail', $item->id) }}"
+                        class="btn btn-sm btn-primary">
+                          Detail Peminjaman
+                      </a>
+                  @elseif ($item->status === 'Menunggu Konfirmasi Pengembalian')
+                      <span class="badge bg-warning text-dark">
+                          Menunggu Konfirmasi Admin
+                      </span>
+                  @elseif ($item->status === 'Sudah Dikembalikan')
+                      <span class="badge bg-success">
+                          Selesai
+                      </span>
+                  @else
+                      <span class="text-muted">-</span>
+                  @endif
+              </td>
+            </tr>
             @empty
               <tr class="table-body-row">
                 <td colspan="6" class="text-center py-4">Belum ada riwayat peminjaman.</td>

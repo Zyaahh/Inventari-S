@@ -52,7 +52,7 @@
         </div>
 
         <div class="mb-4">
-          <label for="role" class="form-label fw-semibold">Jabatan</label>
+          <label for="role" class="form-label fw-semibold">Role</label>
           <input type="text" class="form-control bg-light"
                  id="role" value="{{ $user->role ?? 'Administrator' }}"
                  readonly disabled>

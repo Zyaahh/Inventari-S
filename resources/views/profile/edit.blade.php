@@ -33,9 +33,8 @@
 							</div>
 						@endif
 
-						<form method="post" action="{{ route('profile.update') }}">
+						<form method="POST" action="{{ route('profile.update') }}">
 							@csrf
-							@method('patch')
 
 							<div class="mb-3">
 								<label for="name" class="form-label fw-semibold">Nama</label>
@@ -85,7 +84,7 @@
 							</div>
 						@endif
 
-						<form method="post" action="{{ route('password.update') }}">
+						<form method="POST" action="{{ route('password.update') }}">
 							@csrf
 							@method('put')
 
@@ -137,7 +136,7 @@
 						<small class="text-muted">Setelah akun dihapus, seluruh data akun akan hilang secara permanen.</small>
 					</div>
 					<div class="card-body p-4">
-						<form method="post" action="{{ route('profile.destroy') }}">
+						<form method="POST" action="{{ route('profile.destroy') }}">
 							@csrf
 							@method('delete')
 

@@ -36,6 +36,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/peminjaman/ajukan', [PengajuanController::class, 'createUser'])->name('user.peminjaman.create');
     Route::post('/peminjaman/ajukan', [PengajuanController::class, 'storeUser'])->name('user.peminjaman.store');
     Route::get('/peminjaman/riwayat', [PengajuanController::class, 'riwayatUser'])->name('user.peminjaman.riwayat');
+    // Detail peminjaman
+    Route::get('/peminjaman/{pengajuan}/detail', [PengajuanController::class, 'detailUser'])
+        ->name('user.peminjaman.detail');
+    // Pengguna menyelesaikan peminjaman
+    Route::post('/peminjaman/{pengajuan}/selesai', [PengajuanController::class, 'selesaiUser'])
+        ->name('user.peminjaman.selesai');
 
     // Profile POV User (menggunakan POST, tanpa PATCH)
     Route::get('/profile', [UserProfileController::class, 'edit'])->name('profile.edit');
@@ -49,6 +55,15 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::resource('barang', BarangController::class)->except(['show']);
     Route::get('/peminjaman', [PengajuanController::class, 'index'])->name('peminjaman.index');
+    // Persetujuan dan penolakan pengajuan
+    Route::post('/peminjaman/{pengajuan}/setujui', [PengajuanController::class, 'setujui'])
+        ->name('peminjaman.setujui');
+    Route::post('/peminjaman/{pengajuan}/tolak', [PengajuanController::class, 'tolak'])
+        ->name('peminjaman.tolak');
+    // konfirmasi pengembalian
+    Route::post('/peminjaman/{pengajuan}/konfirmasi-pengembalian', [PengajuanController::class, 'konfirmasiPengembalian'])
+    ->name('peminjaman.konfirmasi-pengembalian');
+
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile');
     Route::post('/profile', [ProfileController::class, 'update'])->name('profile.update');
 });
