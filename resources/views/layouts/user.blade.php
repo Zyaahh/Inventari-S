@@ -20,7 +20,7 @@
         <div class="col-6 col-lg-3 text-start">
           <div class="site-logo">
             <a href="{{ route('user.home') }}" class="text-decoration-none">
-              <span class="text-white fw-bold fs-5">INVENTARI'S</span>
+               <img src="{{ asset('user/assets/img/gambar.png') }}" alt="Logo INVENTARI'S" class="logo-inventaris">
             </a>
           </div>
         </div>

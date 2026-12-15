@@ -59,7 +59,7 @@
         </div>
 
         <div class="d-flex justify-content-end gap-2">
-          <a href="{{ url('/') }}" class="btn btn-light border">Kembali</a>
+          <a href="{{ url('/admin/dashboard') }}" class="btn btn-light border">Kembali</a>
           <button type="submit" class="btn text-white fw-semibold"
                   style="background-color: var(--brand-forest-medium);">
             Simpan Perubahan

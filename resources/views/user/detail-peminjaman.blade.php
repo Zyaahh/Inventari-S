@@ -5,8 +5,7 @@
 @section('content')
 <div class="breadcrumb-section breadcrumb-bg" style="padding: 85px 0;">
     <div class="container text-center">
-        <h1>Detail Peminjaman</h1>
-        <p>Informasi lengkap pengajuan peminjaman barang.</p>
+        <h1 class="text-white">Detail Peminjaman</h1>
     </div>
 </div>
 
@@ -35,17 +34,13 @@
                 <tr>
                     <th>Tanggal Pinjam</th>
                     <td>
-                        {{ $pengajuan->tanggal_pinjam
-                            ? $pengajuan->tanggal_pinjam->format('d-m-Y')
-                            : '-' }}
+                        {{ $pengajuan->tanggal_pinjam ? $pengajuan->tanggal_pinjam->format('d-m-Y'): '-' }}
                     </td>
                 </tr>
                 <tr>
                     <th>Tanggal Kembali</th>
                     <td>
-                        {{ $pengajuan->tanggal_kembali
-                            ? $pengajuan->tanggal_kembali->format('d-m-Y')
-                            : '-' }}
+                        {{ $pengajuan->tanggal_kembali ? $pengajuan->tanggal_kembali->format('d-m-Y') : '-' }}
                     </td>
                 </tr>
                 <tr>
@@ -55,22 +50,17 @@
                 <tr>
                     <th>Status</th>
                     <td>
-                        <span class="badge bg-success">
-                            {{ $pengajuan->status }}
-                        </span>
+                        <span class="badge bg-success"> {{ $pengajuan->status }} </span>
                     </td>
                 </tr>
             </table>
 
             <div class="d-flex justify-content-between mt-4">
-                <a href="{{ route('user.peminjaman.riwayat') }}"
-                   class="btn btn-secondary">
+                <a href="{{ route('user.peminjaman.riwayat') }}" class="btn btn-secondary">
                     Kembali
                 </a>
 
-                <form action="{{ route('user.peminjaman.selesai', $pengajuan->id) }}"
-                      method="POST"
-                      onsubmit="return confirm('Apakah Anda yakin peminjaman ini sudah selesai?')">
+                <form action="{{ route('user.peminjaman.selesai', $pengajuan->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin peminjaman ini sudah selesai?')">
                     @csrf
                     <button type="submit" class="btn btn-success">
                         Selesai
