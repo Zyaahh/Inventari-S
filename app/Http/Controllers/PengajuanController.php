@@ -267,6 +267,7 @@ class PengajuanController extends Controller
                 // Ubah status peminjaman
                 $pengajuan->update([
                     'status' => 'Sudah Dikembalikan',
+                    'tanggal_kembali' => now()->toDateString(),
                 ]);
             });
 

@@ -17,18 +17,6 @@
 
   <div class="cart-section mt-5 mb-5">
     <div class="container">
-      <div class="d-flex justify-content-end mb-3">
-        <a href="{{ route('user.peminjaman.create') }}" class="boxed-btn">+ Ajukan Peminjaman</a>
-      </div>
-
-      @if (session('success'))
-        <div class="alert alert-success mt-3">{{ session('success') }}</div>
-      @endif
-
-      @if (session('error'))
-        <div class="alert alert-danger mt-3 mb-3">{{ session('error') }}</div>
-      @endif
-
       <div class="cart-table-wrap">
         <table class="cart-table">
           <thead class="cart-table-head">

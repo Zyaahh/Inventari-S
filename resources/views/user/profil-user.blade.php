@@ -16,11 +16,11 @@
 		</div>
 	</div>
 
-	<div class="container my-5">
+	<div class="container my-5 profile-page">
 		<div class="row justify-content-center gy-4">
 			{{-- Update Nama & Email ke tabel users di db_inventaris --}}
 			<div class="col-lg-8">
-				<div class="card shadow-sm border-0">
+				<div class="card profile-form-card">
 					<div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
 						<div>
 							<h5 class="mb-0 fw-bold">Informasi Profil</h5>
@@ -65,7 +65,7 @@
 								<a href="{{ route('user.home') }}" class="btn btn-outline-secondary">
 									Kembali ke Home
 								</a>
-								<button type="submit" class="btn btn-warning text-dark fw-semibold px-4">
+								<button type="submit" class="btn btn-dark text-white fw-semibold px-4">
 									Simpan Perubahan
 								</button>
 							</div>
@@ -76,7 +76,7 @@
 
 			{{-- Ganti Password --}}
 			<div class="col-lg-8">
-				<div class="card shadow-sm border-0">
+				<div class="card profile-form-card">
 					<div class="card-header bg-white py-3">
 						<h5 class="mb-0 fw-bold">Ganti Password</h5>
 						<small class="text-muted">Perbarui password akun secara berkala.</small>

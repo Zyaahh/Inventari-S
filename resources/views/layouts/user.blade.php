@@ -35,7 +35,7 @@
 
               <form action="{{ route('logout') }}" method="POST" class="d-inline m-0">
                 @csrf
-                <button type="submit" class="btn btn-sm btn-danger text-dark fw-semibold px-3">
+                <button type="submit" class="btn btn-sm btn-warning text-dark fw-semibold px-3">
                   Logout
                 </button>
               </form>
@@ -79,7 +79,7 @@
             <h2 class="widget-title">Halaman</h2>
             <ul>
               <li><a href="{{ route('user.home') }}">Home</a></li>
-              <li><a href="{{ route('user.peminjaman.create') }}">Katalog Barang</a></li>
+              <li><a href="{{ route('user.katalog-barang') }}">Katalog Barang</a></li>
               <li><a href="{{ route('user.peminjaman.riwayat') }}">Riwayat Peminjaman</a></li>
             </ul>
           </div>

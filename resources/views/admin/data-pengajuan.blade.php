@@ -36,6 +36,7 @@
                     <th>Barang</th>
                     <th>Jumlah</th>
                     <th>Tanggal Pinjam</th>
+                    <th>Tanggal Pengembalian</th>
                     <th>Keperluan</th>
                     <th>Status</th>
                     <th>Aksi</th>
@@ -73,6 +74,14 @@
 
                         <td class="text-center">
                             {{ \Carbon\Carbon::parse($item->tanggal_pinjam)->format('d-m-Y') }}
+                        </td>
+
+                        <td class="text-center">
+                            @if ($item->tanggal_kembali)
+                                {{ \Carbon\Carbon::parse($item->tanggal_kembali)->format('d-m-Y') }}
+                            @else
+                                <span class="text-muted">Belum dikembalikan</span>
+                            @endif
                         </td>
 
                         <td>{{ $item->keperluan }}</td>
@@ -136,7 +145,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="8" class="text-center text-muted py-4">
+                        <td colspan="9" class="text-center text-muted py-4">
                             Belum ada data pengajuan peminjaman.
                         </td>
                     </tr>

@@ -7,20 +7,40 @@ use App\Models\Pengajuan;
 
 class DashboardController extends Controller
 {
+    
     public function index()
     {
+        // Total stok yang tersedia
         $barangTersedia = Barang::sum('stok');
-        $barangSedangDipinjam = Pengajuan::sum('jumlah');
+
+        // Barang yang sedang dipinjam
+        $barangSedangDipinjam = Pengajuan::whereIn('status', [
+            'Disetujui',
+            'Menunggu Konfirmasi Pengembalian',
+        ])->sum('jumlah');
+
+        // Pengajuan yang menunggu persetujuan
+        $barangMenungguPersetujuan = Pengajuan::where(
+            'status',
+            'Menunggu'
+        )->sum('jumlah');
+
+        // Total keseluruhan barang
         $totalBarang = $barangTersedia + $barangSedangDipinjam;
 
-        // Ringkasan data barang terbaru untuk ditampilkan di dashboard
-        $barangTerbaru = Barang::latest()->take(3)->get();
+        // Barang terbaru
+        $pengajuanTerbaru = Pengajuan::with(['user', 'barang'])
+        ->latest()
+        ->take(5)
+        ->get();
 
         return view('admin.dashboard', compact(
             'totalBarang',
             'barangTersedia',
             'barangSedangDipinjam',
-            'barangTerbaru'
+            'barangMenungguPersetujuan',
+            'pengajuanTerbaru'
         ));
     }
+
 }

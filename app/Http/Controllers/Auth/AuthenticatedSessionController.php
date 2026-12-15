@@ -20,25 +20,31 @@ class AuthenticatedSessionController extends Controller
     }
 
     /**
-     * Handle an incoming authentication request.
+     * Login khusus User.
      */
-   public function store(LoginRequest $request): RedirectResponse
+    public function store(LoginRequest $request): RedirectResponse
     {
-        $request->authenticate();
+        $request->authenticate('user');
 
         $request->session()->regenerate();
-
-        $user = $request->user();
-
-        if ($user && $user->isAdmin()) {
-            return redirect()->route('admin.dashboard');
-        }
 
         return redirect()->route('user.home');
     }
 
     /**
-     * Destroy an authenticated session.
+     * Login khusus Admin.
+     */
+    public function storeAdmin(LoginRequest $request): RedirectResponse
+    {
+        $request->authenticate('admin');
+
+        $request->session()->regenerate();
+
+        return redirect()->route('admin.dashboard');
+    }
+
+    /**
+     * Logout.
      */
     public function destroy(Request $request): RedirectResponse
     {
@@ -48,6 +54,6 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerateToken();
 
-        return redirect('/');
+        return redirect()->route('login');
     }
 }

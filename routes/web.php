@@ -5,6 +5,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PengajuanController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserProfileController;
+use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -12,13 +13,19 @@ use Illuminate\Support\Facades\Route;
 // ===== URL KHUSUS LOGIN ADMIN (/admin/login) ===== //
 Route::get('/admin/login', function () {
     if (Auth::check()) {
-        return Auth::user()->isAdmin()
-            ? redirect()->route('admin.dashboard')
-            : redirect()->route('user.home');
+        if (Auth::user()->role === 'admin') {
+            return redirect()->route('admin.dashboard');
+        }
+
+        abort(403, 'Akun ini tidak memiliki akses Admin.');
     }
 
     return view('auth.login');
 })->name('admin.login');
+
+Route::post('/admin/login', [AuthenticatedSessionController::class, 'storeAdmin'])
+    ->middleware('guest')
+    ->name('admin.login.store');
 
 // ===== REDIRECT SETELAH LOGIN / REGISTER (/dashboard) ===== //
 Route::get('/dashboard', function (Request $request) {
@@ -26,12 +33,12 @@ Route::get('/dashboard', function (Request $request) {
         return redirect()->route('admin.dashboard');
     }
 
-    return redirect()->route('user.home');
+    return redirect()->route('register');
 })->middleware('auth')->name('dashboard');
 
 // ===== POV USER (WAJIB LOGIN / REGISTER DULU) ===== //
-Route::middleware('auth')->group(function () {
-    Route::get('/', [PengajuanController::class, 'homeUser'])->name('user.home');
+Route::middleware(['auth', 'role:user'])->group(function () {
+    Route::get('/home', [PengajuanController::class, 'homeUser'])->name('user.home');
     Route::get('/katalog', [PengajuanController::class, 'katalogUser'])->name('user.katalog-barang');
     Route::get('/peminjaman/ajukan', [PengajuanController::class, 'createUser'])->name('user.peminjaman.create');
     Route::post('/peminjaman/ajukan', [PengajuanController::class, 'storeUser'])->name('user.peminjaman.store');
